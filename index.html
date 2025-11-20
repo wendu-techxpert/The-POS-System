@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>POS</title>
+  </head>
+  <body>
+    <div class="pos-container">
+      <div class="pos-container-grid">
+        <!-- The p os Side bar structure -->
+        <div class="pos-aside-bar" id="pos-aside-bar">
+          <div class="pos-aside-content">
+            <div class="pos-aside-header">
+              <div class="pos-aside-header-icon"></div>
+              <div
+                class="pos-aside-header-cancel-icon"
+                id="pos-aside-header-cancel-icon"
+                onclick="slideSideBar()"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-x-icon lucide-x"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="poppins-semibold">Main</h3>
+            <ul class="poppins-semibold" id="pos-sidenav-link-btn-holder">
+              <li class="pos-sidenav-link-btn active" data-type="dashboard">
+                <svg
+                  width="200"
+                  height="200"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 48 48"
+                >
+                  <g fill="none" fill-rule="evenodd" clip-rule="evenodd">
+                    <path
+                      fill="currentColor"
+                      d="M20.568 2.812a8.25 8.25 0 0 1 6.864 0c7.766 3.556 13.551 8.642 16.337 11.386c1.502 1.479 2.305 3.451 2.418 5.486c.138 2.507.313 6.573.313 11.159c0 3.236-.087 6.212-.187 8.564a7.145 7.145 0 0 1-6.927 6.854c-3.478.12-8.647.239-15.386.239s-11.908-.12-15.386-.239a7.145 7.145 0 0 1-6.927-6.854a204 204 0 0 1-.187-8.564c0-4.586.175-8.652.313-11.159c.113-2.035.916-4.007 2.418-5.486c2.786-2.744 8.572-7.83 16.337-11.386"
+                    />
+                    <path
+                      fill="#1e201e"
+                      d="M16 36a2 2 0 1 0 0 4h16a2 2 0 1 0 0-4z"
+                    />
+                  </g>
+                </svg>
+                <span class="side-bar-list-words">Dashboard</span>
+              </li>
+
+              <li class="pos-sidenav-link-btn" data-type="sales">
+                <svg
+                  width="200"
+                  height="200"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 448 512"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M440.3 96.9c-9.4-26.5-30.3-47.4-56.8-57c-24.1-7.9-46.3-7.9-91.6-7.9H156c-44.8 0-67.2 0-91.3 7.5c-26.5 9.6-47.4 30.5-57 57C0 120.8 0 143.2 0 188.2v135.6c0 45.2 0 67.4 7.5 91.5c9.6 26.5 30.5 47.4 57 57c24.3 7.7 46.7 7.7 91.6 7.7h135.7c45 0 67.4 0 91.6-7.7c26.5-9.6 47.4-30.5 57-57c7.7-24.3 7.7-46.7 7.7-91.5V188.3c0-45 0-67.4-7.7-91.5zm-117.2 88.5l-25.8 21.1c-2.3 1.9-5.5 1.5-7.3-.9c-13.2-16.2-33.7-25.4-56.1-25.4c-25 0-40.6 10.9-40.6 26.2c-.4 12.8 11.7 19.6 49.1 27.7c47.2 10 68.7 29.7 68.7 62.7c0 41.4-33.7 71.9-86.4 75.3l-5.1 24.5c-.4 2.3-2.6 4.1-5.1 4.1h-40.6c-3.4 0-5.8-3.2-5.1-6.4l6.4-27.3c-26-7.5-47.2-22-59.3-39.7c-1.5-2.3-1.1-5.3 1.1-7l28.2-22c2.3-1.9 5.8-1.3 7.5 1.1c14.9 20.9 38 33.3 65.7 33.3c25 0 43.8-12.2 43.8-29.7c0-13.4-9.4-19.6-41.2-26.2c-54.2-11.7-75.8-31.8-75.8-64.9c0-38.4 32.2-67.2 80.9-71l5.3-25.4c.4-2.3 2.6-4.1 5.1-4.1h39.9c3.2 0 5.8 3 5.1 6.2l-6.2 28.4c20.9 6.4 38 17.9 48.7 32.2c1.7 2.1 1.3 5.3-.9 7z"
+                  />
+                </svg>
+                <span class="side-bar-list-words">Sales</span>
+              </li>
+
+              <li class="pos-sidenav-link-btn" data-type="products">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="200"
+                  height="200"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16Zm-88 96a48.05 48.05 0 0 1-48-48a8 8 0 0 1 16 0a32 32 0 0 0 64 0a8 8 0 0 1 16 0a48.05 48.05 0 0 1-48 48Z"
+                  />
+                </svg>
+                <span class="side-bar-list-words">Products</span>
+              </li>
+
+              <li class="pos-sidenav-link-btn" data-type="reports">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="200"
+                  height="200"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <g fill="currentColor">
+                    <rect width="5" height="18" x="16" y="3" rx="2" />
+                    <rect width="5" height="12" x="9.5" y="9" rx="2" />
+                    <rect width="5" height="5" x="3" y="16" rx="2" />
+                  </g>
+                </svg>
+                <span class="side-bar-list-words">Reports</span>
+              </li>
+
+              <li class="pos-sidenav-link-btn" data-type="settings">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="200"
+                  height="200"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M4 0v7.268a2 2 0 1 1-2 0V0zm0 12v4H2v-4zm5-9.732V0H7v2.268a2 2 0 1 0 2 0M9 16V7H7v9zm5-8.732V0h-2v7.268a2 2 0 1 0 2 0M14 16v-4h-2v4z"
+                  />
+                </svg>
+                <span class="side-bar-list-words">Settings</span>
+              </li>
+            </ul>
+            <div class="pos-user-profile" id="pos-user-profile">
+              <div class="pos-user-profile-content">
+                <div class="pos-user-profile-image">
+                  <img src="./image/without bg white font.png" alt="" />
+                </div>
+                <div
+                  class="pos-user-profile-username-and-email poppins-semibold"
+                  id="pos-user-profile-username-and-email"
+                >
+                  <div class="pos-user-profile-user-name">Wendu</div>
+                  <div class="pos-user-profile-user-email">
+                    wendutechxpert@gmail.com
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- The pos Side bar Structure End -->
+        <!-- DASHBOARD PAGE -->
+        <div class="pos-main active-page" data-type="dashboard" id="dashboard">
+          <div class="pos-container-nav-top">
+            <div class="pos-container-nav-top-content">
+              <svg
+                width="200"
+                height="200"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 48 48"
+              >
+                <g fill="none" fill-rule="evenodd" clip-rule="evenodd">
+                  <path
+                    fill="currentColor"
+                    d="M20.568 2.812a8.25 8.25 0 0 1 6.864 0c7.766 3.556 13.551 8.642 16.337 11.386c1.502 1.479 2.305 3.451 2.418 5.486c.138 2.507.313 6.573.313 11.159c0 3.236-.087 6.212-.187 8.564a7.145 7.145 0 0 1-6.927 6.854c-3.478.12-8.647.239-15.386.239s-11.908-.12-15.386-.239a7.145 7.145 0 0 1-6.927-6.854a204 204 0 0 1-.187-8.564c0-4.586.175-8.652.313-11.159c.113-2.035.916-4.007 2.418-5.486c2.786-2.744 8.572-7.83 16.337-11.386"
+                  />
+                  <path
+                    fill="#1e201e"
+                    d="M16 36a2 2 0 1 0 0 4h16a2 2 0 1 0 0-4z"
+                  />
+                </g>
+              </svg>
+              <h5 class="poppins-semibold">Dashboard</h5>
+              <span class="poppins-semibold">/</span>
+              <h5 class="poppins-semibold active-nav">Analytics</h5>
+            </div>
+          </div>
+          <div class="pos-main-content">
+            <div class="pos-main-grid-holder">
+              <div class="pos-main-content-grid">
+                <div class="pos-item">
+                  <div class="pos-item-header-icon">Total Sales</div>
+                  <div class="pos-item-content">
+                    <div class="pos-item-content-item">
+                      <span> $1,450,200</span>
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="200"
+                          height="200"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            fill="currentColor"
+                            d="M22 17H2a1 1 0 0 0 0 2h20a1 1 0 0 0 0-2Zm0 4H2a1 1 0 0 0 0 2h20a1 1 0 0 0 0-2ZM6 7a1 1 0 1 0 1 1a1 1 0 0 0-1-1Zm14-6H4a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3Zm1 11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1Zm-9-7a3 3 0 1 0 3 3a3 3 0 0 0-3-3Zm0 4a1 1 0 1 1 1-1a1 1 0 0 1-1 1Zm6-2a1 1 0 1 0 1 1a1 1 0 0 0-1-1Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="pos-item-content-item item-2">
+                      <span> Transactions: <span>132</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pos-item">
+                  <div class="pos-item-header-icon">This Week</div>
+                  <div class="pos-item-content">
+                    <div class="pos-item-content-item">
+                      <span>$350,000</span
+                      ><span
+                        ><svg
+                          width="200"
+                          height="200"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            fill="currentColor"
+                            d="M3 1.67v14.05a1.5 1.5 0 0 0 .51 1.12L11 23.46a1.49 1.49 0 0 0 2 0l7.5-6.62a1.46 1.46 0 0 0 .5-1.12v-14A1.5 1.5 0 0 0 19.5.17h-15A1.5 1.5 0 0 0 3 1.67"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="pos-item-content-item item-2">
+                      <span> Avg Sales: <span>$30,304</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pos-item">
+                  <div class="pos-item-header-icon">This Month</div>
+                  <div class="pos-item-content">
+                    <div class="pos-item-content-item">
+                      <span> $1,100,000</span>
+                      <span
+                        ><svg
+                          width="200"
+                          height="200"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 448 512"
+                        >
+                          <path
+                            fill="currentColor"
+                            d="M128 0c17.7 0 32 14.3 32 32v32h128V32c0-17.7 14.3-32 32-32s32 14.3 32 32v32h32c35.3 0 64 28.7 64 64v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h32V32c0-17.7 14.3-32 32-32m0 256c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32h192c17.7 0 32-14.3 32-32v-64c0-17.7-14.3-32-32-32z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="pos-item-content-item item-2">
+                      <span> Top Product: <span>garri</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- this is grid 2 -->
+              <div class="pos-main-content-grid pos-main-content-grid-2">
+                <div class="pos-item">
+                  <div class="pos-item-header-icon">
+                    <span>Top Products</span> <span>Last 7 weeks</span>
+                  </div>
+
+                  <div class="pos-item-content">
+                    <table class="pos-table">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Quantity</th>
+                          <th>Revenue</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Website Design</td>
+                          <td>12</td>
+                          <td>$2,400</td>
+                        </tr>
+                        <tr>
+                          <td>Mobile App</td>
+                          <td>8</td>
+                          <td>$3,200</td>
+                        </tr>
+                        <tr>
+                          <td>Branding</td>
+                          <td>5</td>
+                          <td>$1,150</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="pos-item">
+                  <div class="pos-item-header-icon">
+                    Inventory Reorder Tracker
+                  </div>
+                  <div class="pos-item-content">
+                    <table class="pos-table inventory-table">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Stock</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Coca-Cola (Can)</td>
+                          <td>8</td>
+                          <td><span class="status low">Low Stock</span></td>
+                        </tr>
+                        <tr>
+                          <td>Pepsi (Bottle)</td>
+                          <td>2</td>
+                          <td>
+                            <span class="status reorder">Reorder Needed</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Lays Chips</td>
+                          <td>15</td>
+                          <td><span class="status ok">In Stock</span></td>
+                        </tr>
+                        <tr>
+                          <td>Fanta (Can)</td>
+                          <td>4</td>
+                          <td>
+                            <span class="status reorder">Reorder Needed</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Sprite (Bottle)</td>
+                          <td>10</td>
+                          <td><span class="status ok">In Stock</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- SALES PAGE -->
+        <div class="pos-main" data-type="sales" id="sales">
+          <div class="pos-container-nav-top">
+            <div class="pos-container-nav-top-content">
+              <svg
+                width="200"
+                height="200"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  fill="currentColor"
+                  d="M440.3 96.9c-9.4-26.5-30.3-47.4-56.8-57c-24.1-7.9-46.3-7.9-91.6-7.9H156c-44.8 0-67.2 0-91.3 7.5c-26.5 9.6-47.4 30.5-57 57C0 120.8 0 143.2 0 188.2v135.6c0 45.2 0 67.4 7.5 91.5c9.6 26.5 30.5 47.4 57 57c24.3 7.7 46.7 7.7 91.6 7.7h135.7c45 0 67.4 0 91.6-7.7c26.5-9.6 47.4-30.5 57-57c7.7-24.3 7.7-46.7 7.7-91.5V188.3c0-45 0-67.4-7.7-91.5zm-117.2 88.5l-25.8 21.1c-2.3 1.9-5.5 1.5-7.3-.9c-13.2-16.2-33.7-25.4-56.1-25.4c-25 0-40.6 10.9-40.6 26.2c-.4 12.8 11.7 19.6 49.1 27.7c47.2 10 68.7 29.7 68.7 62.7c0 41.4-33.7 71.9-86.4 75.3l-5.1 24.5c-.4 2.3-2.6 4.1-5.1 4.1h-40.6c-3.4 0-5.8-3.2-5.1-6.4l6.4-27.3c-26-7.5-47.2-22-59.3-39.7c-1.5-2.3-1.1-5.3 1.1-7l28.2-22c2.3-1.9 5.8-1.3 7.5 1.1c14.9 20.9 38 33.3 65.7 33.3c25 0 43.8-12.2 43.8-29.7c0-13.4-9.4-19.6-41.2-26.2c-54.2-11.7-75.8-31.8-75.8-64.9c0-38.4 32.2-67.2 80.9-71l5.3-25.4c.4-2.3 2.6-4.1 5.1-4.1h39.9c3.2 0 5.8 3 5.1 6.2l-6.2 28.4c20.9 6.4 38 17.9 48.7 32.2c1.7 2.1 1.3 5.3-.9 7z"
+                />
+              </svg>
+              <h5 class="poppins-semibold">Sales</h5>
+              <span class="poppins-semibold">/</span>
+              <h5 class="poppins-semibold active-nav">Purchases</h5>
+            </div>
+          </div>
+          <div class="pos-main-content">
+            <div class="pos-main-grid-holder">
+              <div class="pos-sales-page">
+                <div class="sales-header">
+                  <h2>Sales</h2>
+                  <input
+                    type="text"
+                    id="barcodeInput"
+                    placeholder="Scan barcode or type product name..."
+                    autofocus
+                  />
+                </div>
+
+                <div class="sales-table-container">
+                  <table class="sales-table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Coca-Cola 50cl</td>
+                        <td>₦300</td>
+                        <td><button>-</button> 2 <button>+</button></td>
+                        <td>₦600</td>
+                        <td><button>x</button></td>
+                      </tr>
+                      <tr>
+                        <td>Indomie Noodles (Chicken)</td>
+                        <td>₦120</td>
+                        <td><button>-</button> 3 <button>+</button></td>
+                        <td>₦360</td>
+                        <td><button>x</button></td>
+                      </tr>
+                      <tr>
+                        <td>Lays Chips</td>
+                        <td>₦250</td>
+                        <td><button>-</button> 1 <button>+</button></td>
+                        <td>₦250</td>
+                        <td><button>x</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="sales-summary">
+                  <div>
+                    <span>Subtotal:</span>
+                    <span>₦1,210.00</span>
+                  </div>
+                  <div>
+                    <span>Tax (7.5%):</span>
+                    <span>₦90.75</span>
+                  </div>
+                  <div class="grand-total">
+                    <span>Total:</span>
+                    <span>₦1,300.75</span>
+                  </div>
+                  <button id="completeSaleBtn">Complete Sale</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- PRODUCTS PAGE -->
+        <div class="pos-main" data-type="products" id="products">
+          <div class="pos-container-nav-top">
+            <div class="pos-container-nav-top-content">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="200"
+                height="200"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  fill="currentColor"
+                  d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16Zm-88 96a48.05 48.05 0 0 1-48-48a8 8 0 0 1 16 0a32 32 0 0 0 64 0a8 8 0 0 1 16 0a48.05 48.05 0 0 1-48 48Z"
+                />
+              </svg>
+              <h5 class="poppins-semibold">Products</h5>
+              <span class="poppins-semibold">/</span>
+              <h5 class="poppins-semibold active-nav">Inventory</h5>
+            </div>
+          </div>
+
+          <div class="pos-main-content">
+            <div class="pos-main-grid-holder">
+              <div class="sales-header">
+                <h2 class="poppins-semibold">Products</h2>
+                <div>
+                  <input type="text" placeholder="search Item" />
+                  <button id="viewCategoriesBtn" class="poppins-semibold">
+                    View All Categories
+                  </button>
+                  <button id="addProductBtn" class="poppins-semibold">
+                    + Add Product
+                  </button>
+                </div>
+              </div>
+
+              <div class="sales-table-container">
+                <table class="sales-table poppins-semibold" id="productsTable">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Product</th>
+                      <th>Barcode</th>
+                      <th>Price</th>
+                      <th>Stock</th>
+                      <th>Description</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productBody">
+                    <!-- Products will appear here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add Product Modal -->
+        <div
+          class="modal poppins-semibold"
+          id="addProductModal"
+          data-type="product"
+        >
+          <div class="the-modal-holder">
+            <div class="modal-content">
+              <span class="close" id="closeModal">&times;</span>
+              <h3>Add New Product</h3>
+              <form id="addProductForm">
+                <select id="productCategory" required>
+                  <option value="">Select category</option>
+                  <option value="Drinks">Drinks</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Noodles">Noodles</option>
+                </select>
+
+                <input
+                  type="text"
+                  id="productName"
+                  placeholder="Enter product name"
+                  required
+                />
+
+                <input
+                  type="text"
+                  id="productBarcode"
+                  placeholder="Enter barcode"
+                  required
+                />
+
+                <input
+                  type="number"
+                  id="productPrice"
+                  placeholder="Enter price"
+                  required
+                />
+
+                <input
+                  type="number"
+                  id="productStock"
+                  placeholder="Enter stock quantity"
+                  required
+                />
+
+                <textarea
+                  id="productDescription"
+                  placeholder="Enter description"
+                ></textarea>
+
+                <button type="submit" class="submit-btn">Add Product</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- PRODUCTS PAGE END-->
+        <!-- REPORTS PAGE -->
+        <div class="pos-main" data-type="reports" id="reports">
+          <div class="pos-container-nav-top">
+            <div class="pos-container-nav-top-content">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="200"
+                height="200"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <g fill="currentColor">
+                  <rect width="5" height="18" x="16" y="3" rx="2" />
+                  <rect width="5" height="12" x="9.5" y="9" rx="2" />
+                  <rect width="5" height="5" x="3" y="16" rx="2" />
+                </g>
+              </svg>
+              <h5 class="poppins-semibold">Reports</h5>
+              <span class="poppins-semibold">/</span>
+              <h5 class="poppins-semibold active-nav">Sales Summary</h5>
+            </div>
+          </div>
+          <div class="pos-main-content report-page">
+            <div class="pos-main-grid-holder">
+              <div class="report-header">
+                <div class="filter-group">
+                  <input type="date" class="filter-input" />
+                  <select class="filter-select">
+                    <option>All Products</option>
+                    <option>Drinks</option>
+                    <option>Snacks</option>
+                    <option>Noodles</option>
+                  </select>
+                  <select class="filter-select">
+                    <option>All Cashiers</option>
+                    <option>John Doe</option>
+                    <option>Mary Ann</option>
+                  </select>
+                  <button class="filter-btn">Filter</button>
+                </div>
+                <button class="export-btn">Export CSV</button>
+              </div>
+
+              <div class="report-stats">
+                <div class="stat-card">
+                  <p class="stat-title">Total Sales</p>
+                  <h2 class="stat-value">₦245,000</h2>
+                </div>
+                <div class="stat-card">
+                  <p class="stat-title">Total Items Sold</p>
+                  <h2 class="stat-value">1,230</h2>
+                </div>
+                <div class="stat-card">
+                  <p class="stat-title">Total Revenue</p>
+                  <h2 class="stat-value">₦1,020,000</h2>
+                </div>
+                <div class="stat-card">
+                  <p class="stat-title">Top Product</p>
+                  <h2 class="stat-value">Coca-Cola</h2>
+                </div>
+              </div>
+
+              <div class="report-table-container">
+                <table class="report-table clean-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Product</th>
+                      <th>Cashier</th>
+                      <th>Quantity</th>
+                      <th>Total</th>
+                      <th>Payment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2025-10-22</td>
+                      <td>Coca-Cola</td>
+                      <td>John Doe</td>
+                      <td>3</td>
+                      <td>₦1,800</td>
+                      <td>Cash</td>
+                    </tr>
+                    <tr>
+                      <td>2025-10-22</td>
+                      <td>Pepsi</td>
+                      <td>Mary Ann</td>
+                      <td>5</td>
+                      <td>₦3,000</td>
+                      <td>Card</td>
+                    </tr>
+                    <tr>
+                      <td>2025-10-23</td>
+                      <td>Milk</td>
+                      <td>John Doe</td>
+                      <td>2</td>
+                      <td>₦2,000</td>
+                      <td>Transfer</td>
+                    </tr>
+                    <tr>
+                      <td>2025-10-23</td>
+                      <td>Bread</td>
+                      <td>John Doe</td>
+                      <td>1</td>
+                      <td>₦800</td>
+                      <td>Cash</td>
+                    </tr>
+                    <tr>
+                      <td>2025-10-24</td>
+                      <td>Biscuits</td>
+                      <td>Mary Ann</td>
+                      <td>4</td>
+                      <td>₦1,200</td>
+                      <td>Cash</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Loader -->
+    <div class="loader">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
